@@ -2,8 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { AprController } from './controllers/apr.controller';
 import { AprSample } from './entities/apr-sample.entity';
 import { AprCalculationService } from './services/apr-calculation.service';
@@ -25,12 +23,7 @@ import { getDatabaseConfig } from './config/database.config';
     TypeOrmModule.forFeature([AprSample]),
     ScheduleModule.forRoot(),
   ],
-  controllers: [AppController, AprController],
-  providers: [
-    AppService,
-    AprCalculationService,
-    BlockchainService,
-    CoinGeckoService,
-  ],
+  controllers: [AprController],
+  providers: [AprCalculationService, BlockchainService, CoinGeckoService],
 })
 export class AppModule {}

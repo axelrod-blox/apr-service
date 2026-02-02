@@ -213,7 +213,7 @@ export class AprController {
       },
     },
   })
-  async healthCheck() {
+  healthCheck() {
     return {
       status: 'ok',
     };

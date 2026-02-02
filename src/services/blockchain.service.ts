@@ -3,11 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ethers } from 'ethers';
 
 // Minimal ABI for the Views contract
-const VIEWS_CONTRACT_ABI = [
-
-
-  'function accEthPerShare() view returns (uint256)',
-];
+const VIEWS_CONTRACT_ABI = ['function accEthPerShare() view returns (uint256)'];
 
 @Injectable()
 export class BlockchainService implements OnModuleInit {
@@ -55,7 +51,7 @@ export class BlockchainService implements OnModuleInit {
     } catch (error) {
       this.logger.error(
         'Failed to initialize blockchain connection. Blockchain features will be disabled.',
-        error.message,
+        error instanceof Error ? error.message : String(error),
       );
       // Don't throw - allow app to start without blockchain connection
     }
@@ -71,12 +67,16 @@ export class BlockchainService implements OnModuleInit {
       }
 
       this.logger.log('Reading accEthPerShare from Views contract');
-      const accEthPerShare = await this.viewsContract.accEthPerShare();
+      const accEthPerShare =
+        (await this.viewsContract.accEthPerShare()) as unknown as bigint;
 
       this.logger.log(`accEthPerShare: ${accEthPerShare.toString()}`);
       return accEthPerShare;
     } catch (error) {
-      this.logger.error('Failed to read accEthPerShare', error.message);
+      this.logger.error(
+        'Failed to read accEthPerShare',
+        error instanceof Error ? error.message : String(error),
+      );
       throw error;
     }
   }
